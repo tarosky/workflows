@@ -74,6 +74,23 @@ jobs:
       - name: Run versioning tests
         run: bash tests/versioning/run.sh
 
+  audit-security-notify:
+    name: Audit security notify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Run audit-security-notify tests
+        run: bash tests/audit-security-notify/run.sh
+
+      - name: Prepare an empty result
+        run: echo '[]' > /tmp/security-findings.json
+
+      - name: Run audit-security-notify action (nothing found)
+        uses: ./actions/audit-security-notify
+        with:
+          findings_file: /tmp/security-findings.json
+
   claude-model-summary:
     name: Claude model summary
     runs-on: ubuntu-latest
@@ -115,7 +132,7 @@ jobs:
     name: Status Check
     runs-on: ubuntu-latest
     if: always()
-    needs: [ readme, lint, versioning, claude-model-summary, phplint, php-shor-open-tag ]
+    needs: [ readme, lint, versioning, audit-security-notify, claude-model-summary, phplint, php-shor-open-tag ]
     steps:
       - uses: re-actors/alls-green@release/v1
         with:
