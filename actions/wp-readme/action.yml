@@ -14,4 +14,4 @@ runs:
       shell: bash
       env:
         WP_README_ENV: ${{ inputs.wp_readme_env }}
-      run: curl -L https://raw.githubusercontent.com/fumikito/wp-readme/master/wp-readme.php | php
+      run: bash "${{ github.action_path }}/wp-readme.sh"

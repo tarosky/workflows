@@ -56,6 +56,9 @@ jobs:
         shell: bash
         run: exit 1
 
+      - name: Run wp-readme tests
+        run: bash tests/wp-readme/run.sh
+
   versioning:
     name: Version really changed?
     runs-on: ubuntu-latest
