@@ -31,7 +31,7 @@ FAILED=0
 run() {
 	local expect=$1 name=$2 url=$3 output status made=no
 	rm -rf "$WORK/files" "$COUNT_FILE" && mkdir "$WORK/files"
-	output=$(cd "$WORK/files" && PATH="$WORK/bin:$PATH" WP_README_URL="$url" bash "$SCRIPT" 2>&1)
+	output=$(cd "$WORK/files" && PATH="$WORK/bin:$PATH" bash "$SCRIPT" "$url" 2>&1)
 	status=$?
 	[ -s "$WORK/files/readme.txt" ] && made=yes
 	if { [ "$expect" = pass ] && [ $status -eq 0 ] && [ $made = yes ]; } || { [ "$expect" = fail ] && [ $status -ne 0 ] && [ $made = no ]; }; then

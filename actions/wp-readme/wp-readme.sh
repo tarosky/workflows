@@ -8,7 +8,9 @@
 #
 # Environment variables:
 #   WP_README_ENV, WP_README_DIR  Passed to wp-readme.php.
-#   WP_README_URL                 URL of the converter (for testing).
+#
+# The first argument changes the URL of the converter, for testing. It is not an
+# environment variable, so that a caller's variable cannot change what is run.
 
 set -euo pipefail
 
@@ -17,7 +19,7 @@ error() {
 	exit 1
 }
 
-URL="${WP_README_URL:-https://raw.githubusercontent.com/fumikito/wp-readme/master/wp-readme.php}"
+URL="${1:-https://raw.githubusercontent.com/fumikito/wp-readme/master/wp-readme.php}"
 README="${WP_README_DIR:-.}/readme.txt"
 SCRIPT=$(mktemp)
 trap 'rm -f "$SCRIPT"' EXIT
